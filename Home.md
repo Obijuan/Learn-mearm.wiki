@@ -10,4 +10,6 @@ Por alguna razón, está descalibrado y no funciona bien. Voy a hacer pruebas pa
 
 La **documentación** está disponible en [la wiki de Keystudios](https://wiki.keyestudio.com/Ks0198_keyestudio_4DOF_Robot_Mechanical_Arm_Kit_for_Arduino_DIY)  
 
+Lo primero será cargar el blinky en la placa compatible arduino que trae. He instalado Arduino 2.2.1
+
 
