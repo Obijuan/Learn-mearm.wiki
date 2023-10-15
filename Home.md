@@ -572,5 +572,172 @@ Los valores leidos son:
 |  1008     |  504   |  0      |   0    | 1008  |
 
 Muy parecidos para ambos joysticks...
-
   
+### Movimiento del robot con el joystick
+
+Este programa permite mover los 4 DOF del robot con el joystick... El programa está lleno de números mágicos y es cutre, pero de momento me sirve para hacer prruebas
+
+* Controles:
+  * Joystick derecho:
+    * Derecha/izquierda: Mover base derecha/izqda
+    * Up/Down: Mover el codo arriba/abajo
+  * Joystick izquierdo:
+    * Left/right: Abrir/cerrar la pinza
+    * Up/Down: Mover hombre arriba/abajo
+
+```c
+#include <Servo.h>
+
+const int right_X = A2; // define the right X pin to A2 
+const int right_Y = A5; // define the right Y pin to A5 
+const int right_key = 7; //define the right key pin to 7（that is the value Z）
+
+const int left_X = A3; //define the left X pin to A3
+const int left_Y = A4;  // define the left Y pin to A4
+const int left_key = 8; //define the left key pin to 8（that is the value Z） 
+
+Servo base;
+Servo codo;
+Servo hombro;
+Servo pinza;
+
+int pos_base = 80;
+int pos_codo = 60;
+int pos_hombro = 90;
+int pos_pinza = 90;
+
+void setup() 
+{
+  pinMode(right_key, INPUT);   // set the right/left key to INPUT 
+  pinMode(left_key, INPUT);
+  Serial.begin(9600); //  set the baud rate to 
+  
+  //-- Configurar el servo de la base
+  base.attach(A1);
+  base.write(pos_base);
+
+  //-- Configurar el servo del codo
+  codo.attach(A0);
+  codo.write(pos_codo);
+
+  //-- Configurar el servo del hombro
+  hombro.attach(6);
+  hombro.write(pos_hombro);
+
+  //-- Configurar servo de la pinza 
+  pinza.attach(9);  
+  pinza.write(pos_pinza);  
+}
+
+void loop() 
+{
+  int x1,y1,z1;  // define the variable, used to save the joystick value it reads
+  int x2,y2,z2;
+  
+  x1 = analogRead(right_X); // read the value of right X 
+  y1 = analogRead(right_Y);  // read the value of right Y 
+  z1 = digitalRead(right_key);  //// read the value of right Z 
+  
+  x2 = analogRead(left_X);  // read the value of left X
+  y2 = analogRead(left_Y);  // read the value of left Y 
+  z2 = digitalRead(left_key);  // read the value of left Z 
+  
+
+  //------ Comprobar la pinza
+  //-- Cerrar pinza? Joystick izquierdo a la derecha
+  if (x2 < 50) { 
+
+    //-- Pinza todavia no cerrada del todo
+    if (pos_pinza > 0) { 
+      pos_pinza = pos_pinza - 1;
+      pinza.write(pos_pinza);
+      delay(5);
+    }
+    
+  }
+
+  //-- Abrir pinza!
+  if (x2 > 1000) {
+
+    //-- Pinza todavia no abierta del todo
+    if (pos_pinza < 90) {
+      pos_pinza = pos_pinza + 1;
+      pinza.write(pos_pinza);
+      delay(5);
+    }
+  }
+
+  //--- Comprobar la base
+  //-- Mover base a la derecha? Joystick derecho a la derecha
+  if (x1 < 50) {
+
+    //-- Si robot todavia no esta en la derecha del todo
+    if (pos_base > 0) {
+      pos_base = pos_base - 1;
+      base.write(pos_base);
+      delay(5);
+    }
+  }
+
+  //-- Mover base a la izquierda? Joystick derecho a la izquierda 
+  if (x1 > 1000) {
+
+    //-- Pinza todavia no abierta del todo
+    if (pos_base < 140) {
+      pos_base = pos_base + 1;
+      base.write(pos_base);
+      delay(5);
+    }
+  }
+
+  //-- Comprobar el codo
+  //-- Mover codo hacia arriba? Jostick derecho hacia arriba
+  if (y1 < 50) {
+
+    //-- Codo todavía no en su limite superior
+    if (pos_codo > 0 ) {
+      pos_codo = pos_codo - 1;
+      codo.write(pos_codo);
+      delay(5);
+    }
+
+  }
+
+  //-- Mover codo hacia bajo? Joystick derecho hacia abajo
+  if (y1 > 1000) {
+
+    //-- Codo no en su limite superior
+    if (pos_codo < 120) {
+      pos_codo = pos_codo + 1;
+      codo.write(pos_codo);
+      delay(5);
+    }
+  }
+
+  //-- Comprobar el Hombro
+  //-- Alargar el brazo hacia adelante? Joystick izquierdo hacia arriba
+  if (y2 < 50) {
+
+    if (pos_hombro > 40) {
+      pos_hombro = pos_hombro - 1;
+      hombro.write(pos_hombro);
+      delay(5);
+    }
+  }
+
+  //-- Encoger el brazo (hacia atras)? Joystick izquierdo hacia abajo
+  if (y2 > 1000) {
+
+    //-- Hombre no en su limite superior
+    if (pos_hombro < 120) {
+      pos_hombro = pos_hombro + 1;
+      hombro.write(pos_hombro);
+      delay(5);
+    }
+
+
+  }
+
+}
+
+```
