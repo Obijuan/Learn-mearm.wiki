@@ -74,4 +74,44 @@ El servo del hombro hace que el brazo se estira - encoja:   0 (Estirado) - 120 (
 
 OK... por separado todos los servos están funcionado bien. Cómo los estoy provando uno a uno, con la alimentación del portátil es suficiente (no estoy usando la fuente externa)
 
+### Movimiento de la pinza
+
+Este programa realiza un movimiento de apertura y cierre de la pinza, pero NO a la máxima velocidad. Funciona muy bien
+
+```c
+#include <Servo.h>
+Servo pinza;  // create servo object to control a servo
+
+void setup()
+{
+  Serial.begin(9600); 
+
+  //-- Configurar servo de la pinza (Cerrado por defecto)
+  pinza.attach(9);  
+  pinza.write(0);   
+
+  delay(1000);
+
+}
+
+void loop() 
+{
+   
+ //-- Abrir pinza
+ for(int pos = 0; pos < 90; pos++)
+ {
+   pinza.write(pos);
+   delay(10);
+ }
+
+ //-- Cerrar pinza
+ for(int pos = 90; pos > 0; pos--)
+ {
+   pinza.write(pos);
+   delay(10);
+ }
+
+  delay(1000);
+}
+```
 
