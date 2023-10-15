@@ -237,3 +237,136 @@ void loop()
 
 }
 ```
+
+### Primera secuencia de prueba
+
+Ya tengo el robot funcionando con una primera secuencia de prueba. El robot comienza en la posición reposo, en el centro. En este secuencia sólo se mueve un servo cada vez. Primero se mueve hacia la derecha (apuntando a su esquina superior derecha). Abre la pinza. Estira el brazo (para lo cual baja). Cierra la pinza para coger el objeto depositado. Se va hacia atrás (con el objeto cogido). Gira a la izquierda. Baja y se estira para poner el objeto en el suelo otra vez. Abre la pinza. Se echa hacia atrás. Cierra la pinza. Y repite el bucle...
+
+```c
+#include <Servo.h>
+Servo base;
+Servo codo;
+Servo hombro;
+Servo pinza;
+
+int pos_base = 80;
+int pos_codo = 60;
+int pos_hombro = 120;
+int pos_pinza = 0;
+
+void setup()
+{
+  Serial.begin(9600); 
+
+  //-- Configurar el servo de la base
+  base.attach(A1);
+  base.write(pos_base);
+
+  //-- Configurar el servo del codo
+  codo.attach(A0);
+  codo.write(pos_codo);
+
+  //-- Configurar el servo del hombro
+  hombro.attach(6);
+  hombro.write(pos_hombro);
+
+
+  //-- Configurar servo de la pinza 
+  pinza.attach(9);  
+  pinza.write(pos_pinza);   
+
+  delay(1000);
+
+}
+
+void loop()
+{
+
+
+  //-- Girar hacia la derecha
+  for (; pos_base > 0; pos_base--) {
+    base.write(pos_base);
+    delay(10);
+  }
+  delay(1000);
+
+  //-- Abrir pinza
+  for(; pos_pinza < 90; pos_pinza++)
+  {
+    pinza.write(pos_pinza);
+    delay(10);
+  }
+  delay(1000);
+
+   //-- bajar codo
+  for (; pos_codo > 50; pos_codo--) {
+    codo.write(pos_codo);
+    delay(10);
+  }
+
+  //-- bajar hombro (estirar)
+  for (; pos_hombro > 50; pos_hombro--) {
+    hombro.write(pos_hombro);
+    delay(10);
+  }
+  delay(1500);
+
+  //-- Cerrar pinza
+  for(; pos_pinza > 0; pos_pinza--)
+  {
+    pinza.write(pos_pinza);
+    delay(10);
+  }
+  delay(1000);
+
+  //-- Subir hombro (encojer)
+  for (; pos_hombro < 120; pos_hombro++) {
+    hombro.write(pos_hombro);
+    delay(10);
+  }
+
+  delay(1000);
+
+  //-- Girar a la izquierda
+  for (; pos_base < 120; pos_base++) {
+    base.write(pos_base);
+    delay(10);
+  }
+  delay(1000);
+
+  // Bajar hombro
+  for(;pos_hombro > 50; pos_hombro--)
+  {
+    hombro.write(pos_hombro);
+    delay(10);
+  }
+  delay(1000);
+
+  //-- Abrir pinza
+  for(; pos_pinza < 90; pos_pinza++)
+  {
+    pinza.write(pos_pinza);
+    delay(10);
+  }
+  delay(1000);
+
+  //-- Subir hombro 
+  for(;pos_hombro < 120; pos_hombro++)
+  {
+    hombro.write(pos_hombro);
+    delay(10);
+  }
+  delay(1000);
+
+  //-- Cerrar la pinza
+  //-- Cerrar pinza
+  for(; pos_pinza > 0; pos_pinza--)
+  {
+    pinza.write(pos_pinza);
+    delay(10);
+  }
+  delay(1000);
+
+}
+
+```
