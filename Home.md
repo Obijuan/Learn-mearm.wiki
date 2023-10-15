@@ -156,4 +156,44 @@ void loop()
 }
 
 ```
+### Movimiento del codo
+
+El codo se mueve arriba y abajo. Con la alimentación portátil funciona bien
+
+```c
+#include <Servo.h>
+Servo codo;
+
+void setup()
+{
+  Serial.begin(9600); 
+
+  //-- Configurar el servo de la base
+  codo.attach(A0);
+  codo.write(0);
+
+  delay(1000);
+
+}
+
+void loop()
+{
+
+
+  //-- Subir codo
+  for(int pos = 0; pos < 100; pos++) {
+    codo.write(pos);
+    delay(10);
+  }
+
+  //-- bajar codo
+  for (int pos = 100; pos > 0; pos--) {
+    codo.write(pos);
+    delay(10);
+  }
+
+  delay(1000);
+
+}
+```
 
