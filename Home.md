@@ -14,4 +14,25 @@ Leyendo la documentación, he visto que hay que alimentar el robot entre 7 y 15v
 
 Lo primero será cargar el blinky en la placa compatible arduino que trae. He instalado Arduino 2.2.1. He indicado que tengoun **Arduino UNO** y he cargado el programa del blink. TODO OK!
 
+### Servo de la pinza
+
+Conecto el servo de la pinza a la entrada A0 de la shield. Cargo este programa:
+
+```c
+#include <Servo.h>
+Servo myservo;  // create servo object to control a servo
+
+void setup()
+{
+  Serial.begin(9600); 
+  delay(1000);
+}
+
+void loop() 
+{
+  myservo.attach(A0);  // modify each pin to adjust 
+  myservo.write(0);  // angle value  
+  delay(1000);
+}
+```
 
