@@ -370,3 +370,146 @@ void loop()
 }
 
 ```
+
+### Segunda prueba de secuencia
+
+Voy a modifcar los valores de pausa para que vaya un poquito más rápido. Voy a usar los que incluyen en el ejemplo original, ahora que ya me funciona bien
+
+```c
+#include <Servo.h>
+
+#define DELAY_BASE 5
+#define DELAY_CODO 5
+#define DELAY_HOMBRO 5
+#define DELAY_PINZA 0
+
+Servo base;
+Servo codo;
+Servo hombro;
+Servo pinza;
+
+int pos_base = 80;
+int pos_codo = 60;
+int pos_hombro = 120;
+int pos_pinza = 0;
+
+void setup()
+{
+  Serial.begin(9600); 
+
+  //-- Configurar el servo de la base
+  base.attach(A1);
+  base.write(pos_base);
+
+  //-- Configurar el servo del codo
+  codo.attach(A0);
+  codo.write(pos_codo);
+
+  //-- Configurar el servo del hombro
+  hombro.attach(6);
+  hombro.write(pos_hombro);
+
+
+  //-- Configurar servo de la pinza 
+  pinza.attach(9);  
+  pinza.write(pos_pinza);   
+
+  delay(1000);
+
+}
+
+void loop()
+{
+
+
+  //-- Girar hacia la derecha
+  for (; pos_base > 0; pos_base--) {
+    base.write(pos_base);
+    delay(DELAY_BASE);
+  }
+  delay(1000);
+
+  //-- Abrir pinza
+  for(; pos_pinza < 90; pos_pinza++)
+  {
+    pinza.write(pos_pinza);
+    delay(DELAY_PINZA);
+  }
+  delay(1000);
+
+   //-- bajar codo
+  for (; pos_codo > 50; pos_codo--) {
+    codo.write(pos_codo);
+    delay(DELAY_CODO);
+  }
+
+  //-- bajar hombro (estirar)
+  for (; pos_hombro > 50; pos_hombro--) {
+    hombro.write(pos_hombro);
+    delay(DELAY_HOMBRO);
+  }
+  delay(1500);
+
+  //-- Cerrar pinza
+  for(; pos_pinza > 0; pos_pinza--)
+  {
+    pinza.write(pos_pinza);
+    delay(DELAY_PINZA);
+  }
+  delay(1000);
+
+  //-- Subir hombro (encojer)
+  for (; pos_hombro < 120; pos_hombro++) {
+    hombro.write(pos_hombro);
+    delay(DELAY_HOMBRO);
+  }
+
+  delay(1000);
+
+  //-- Girar a la izquierda
+  for (; pos_base < 120; pos_base++) {
+    base.write(pos_base);
+    delay(DELAY_BASE);
+  }
+  delay(1000);
+
+  // Bajar hombro
+  for(;pos_hombro > 50; pos_hombro--)
+  {
+    hombro.write(pos_hombro);
+    delay(DELAY_HOMBRO);
+  }
+  delay(1000);
+
+  //-- Abrir pinza
+  for(; pos_pinza < 90; pos_pinza++)
+  {
+    pinza.write(pos_pinza);
+    delay(DELAY_PINZA);
+  }
+  delay(1000);
+
+  //-- Subir hombro 
+  for(;pos_hombro < 120; pos_hombro++)
+  {
+    hombro.write(pos_hombro);
+    delay(DELAY_HOMBRO);
+  }
+  delay(1000);
+
+  //-- Cerrar la pinza
+  //-- Cerrar pinza
+  for(; pos_pinza > 0; pos_pinza--)
+  {
+    pinza.write(pos_pinza);
+    delay(DELAY_PINZA);
+  }
+  delay(1000);
+
+}
+
+```
+
+Funciona igual, pero un pelin más rápido. Se nota sobre todo al abrir y cerrar la pinza
+
+
