@@ -36,3 +36,42 @@ void loop()
 }
 ```
 
+La pinza se cierra (sin forzar). He probado con otros valores para determianr el rango de uso de los ángulos:
+
+| Angulo | Estado pinza |
+|--------|--------------|
+|  0     |  Cerrada     |
+| 90     |  Abierta (180 grados) |
+
+La pinza se puede abrir más de 90, pero su rango de uso básicamente es 0 - 90
+
+### Servo de la Base
+
+Haciendo pruebas con la base, los ángulos a usar van entre 0 - 140
+
+| Anuglo | Estado base |
+|--------|-------------|
+|  0     |  En esquina superior derecha |
+| 140    |  En esquina superior izquierda |
+
+### Servo Derecho (Balancin)
+
+El servo del balancin que lo hace moverse arriba-abajo tiene un rango de 0 - 120 (0 es arriba y 120 abajo)
+
+| Angulo | Balancin |
+|--------|----------|
+|  0     | Arriba   |
+| 120    | Abajo    |
+
+### Servo Izquierdo (Hombro)
+
+El servo del hombro hace que el brazo se estira - encoja:   0 (Estirado) - 120 (Encogido)
+
+| Angulo | Hombro |
+|--------|--------|
+|  0     | Estirado |
+|  120   | Encogido |
+
+OK... por separado todos los servos están funcionado bien. Cómo los estoy provando uno a uno, con la alimentación del portátil es suficiente (no estoy usando la fuente externa)
+
+
