@@ -512,4 +512,65 @@ void loop()
 
 Funciona igual, pero un pelin más rápido. Se nota sobre todo al abrir y cerrar la pinza
 
+### Lectura del joystick
 
+Con este programa se leen los valores del joystick. Se muestran en el puerto serie el joystick izquierdo y luego el derecho, en la misma línea. El eje Z es el pulsador de cada joystick
+
+```c
+const int right_X = A2; // define the right X pin to A2 
+const int right_Y = A5; // define the right Y pin to A5 
+const int right_key = 7; //define the right key pin to 7（that is the value Z）
+
+const int left_X = A3; //define the left X pin to A3
+const int left_Y = A4;  // define the left Y pin to A4
+const int left_key = 8; //define the left key pin to 8（that is the value Z） 
+
+void setup() 
+{
+  pinMode(right_key, INPUT);   // set the right/left key to INPUT 
+  pinMode(left_key, INPUT);
+  Serial.begin(9600); //  set the baud rate to 9600
+}
+
+void loop() 
+{
+  int x1,y1,z1;  // define the variable, used to save the joystick value it reads
+  int x2,y2,z2;
+  
+  x1 = analogRead(right_X); // read the value of right X 
+  y1 = analogRead(right_Y);  // read the value of right Y 
+  z1 = digitalRead(right_key);  //// read the value of right Z 
+  
+  x2 = analogRead(left_X);  // read the value of left X
+  y2 = analogRead(left_Y);  // read the value of left Y 
+  z2 = digitalRead(left_key);  // read the value of left Z 
+  
+  //-- Mostrar Joystick izquierdo
+  Serial.print("X: "); 
+  Serial.print(x2 ,DEC);  
+  Serial.print("  Y: ");
+  Serial.print(y2 ,DEC);
+  Serial.print("  Z: ");
+  Serial.print(z2 ,DEC);
+
+  //-- MOstrar Joystick derecho
+  Serial.print("  ---  X: "); // on the serial monitor, print out right_X = 
+  Serial.print(x1 ,DEC);  // print out the value of right X and line wrap
+  Serial.print("  Y: ");
+  Serial.print(y1 ,DEC);
+  Serial.print("  Z: ");
+  Serial.println(z1 ,DEC);
+
+  delay(300);
+}
+
+```
+Los valores leidos son:
+
+| Izquierda | Centro | Derecha | Arriba | Abajo |
+|-----------|--------|---------|--------|-------|
+|  1008     |  504   |  0      |   0    | 1008  |
+
+Muy parecidos para ambos joysticks...
+
+  
