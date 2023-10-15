@@ -115,3 +115,45 @@ void loop()
 }
 ```
 
+### Movimiento de la base
+
+Este programa hace lo mismo, pero con la base. Si se prueba desde el USB del ordenador, girar hacia la izquierda le cuesta. Pero con la fuente de alimentación sí que lo hace bien...
+
+```c
+#include <Servo.h>
+Servo base;
+
+void setup()
+{
+  Serial.begin(9600); 
+
+  //-- Configurar el servo de la base
+  base.attach(A1);
+  base.write(0);
+
+  delay(1000);
+
+}
+
+void loop()
+{
+
+
+  //-- Girar hacia la Izquierda
+  for(int pos = 0; pos < 140; pos++) {
+    base.write(pos);
+    delay(10);
+  }
+
+  //-- Girar hacia la derecha
+  for (int pos = 140; pos > 0; pos--) {
+    base.write(pos);
+    delay(10);
+  }
+
+  delay(1000);
+
+}
+
+```
+
