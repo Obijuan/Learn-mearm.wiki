@@ -10,6 +10,8 @@ Por alguna razón, está descalibrado y no funciona bien. Voy a hacer pruebas pa
 
 La **documentación** está disponible en [la wiki de Keystudios](https://wiki.keyestudio.com/Ks0198_keyestudio_4DOF_Robot_Mechanical_Arm_Kit_for_Arduino_DIY)  
 
-Lo primero será cargar el blinky en la placa compatible arduino que trae. He instalado Arduino 2.2.1
+Leyendo la documentación, he visto que hay que alimentar el robot entre 7 y 15v. Lo he alimentado con la fuente y ha mejorado el movimiento, aunque todavía hay dos ejes que van raros (la pinza y el balancín)
+
+Lo primero será cargar el blinky en la placa compatible arduino que trae. He instalado Arduino 2.2.1. He indicado que tengoun **Arduino UNO** y he cargado el programa del blink. TODO OK!
 
 
