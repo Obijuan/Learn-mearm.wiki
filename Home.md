@@ -197,3 +197,43 @@ void loop()
 }
 ```
 
+### Movimiento del Hombro
+
+Este código mueve el hombro arriba-abajo, en secuencia. Funciona con la alimentación del PC
+
+```c
+#include <Servo.h>
+Servo hombro;
+
+void setup()
+{
+  Serial.begin(9600); 
+
+  //-- Configurar el servo de la base
+  hombro.attach(6);
+  hombro.write(20);
+
+  delay(1000);
+
+}
+
+void loop()
+{
+
+
+  //-- Subir codo
+  for(int pos = 20; pos < 140; pos++) {
+    hombro.write(pos);
+    delay(10);
+  }
+
+  //-- bajar codo
+  for (int pos = 140; pos > 20; pos--) {
+    hombro.write(pos);
+    delay(10);
+  }
+
+  delay(1000);
+
+}
+```
